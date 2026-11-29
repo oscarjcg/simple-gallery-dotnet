@@ -35,12 +35,22 @@ public class SqlCommentDataTests : IDisposable
     public void DeleteChannelComments_removes_only_that_channel()
     {
         Seed(1, "hello");
+        Seed(1, "again");
         Seed(2, "keep me");
 
-        data.DeleteChannelComments(1);
+        Assert.Equal(2, data.DeleteChannelComments(1));
 
         using var fresh = db.NewContext();
         Assert.Equal("keep me", Assert.Single(fresh.comments).Text);
+    }
+
+    [Fact]
+    public void DeleteChannelComments_returns_zero_when_channel_has_none()
+    {
+        Seed(2, "keep me");
+
+        Assert.Equal(0, data.DeleteChannelComments(1));
+        Assert.Single(data.GetAll());
     }
 
     [Fact]

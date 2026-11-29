@@ -27,9 +27,9 @@ namespace st_dotnet.Models
             return commentData.Delete(id);
         }
 
-        public void DeleteChannelComments(int id)
+        public int DeleteChannelComments(int id)
         {
-            commentData.DeleteChannelComments(id);
+            return commentData.DeleteChannelComments(id);
         }
 
         public IEnumerable<Comment> GetChannelComments(int id)

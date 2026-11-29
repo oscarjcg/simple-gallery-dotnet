@@ -59,6 +59,17 @@ public class CommentControllerTests
     }
 
     [Fact]
+    public void DeleteChannelComments_deletes_and_reports_count()
+    {
+        comments.DeleteChannelComments(7).Returns(3);
+
+        var ok = Assert.IsType<OkObjectResult>(controller.DeleteChannelComments(7));
+
+        comments.Received(1).DeleteChannelComments(7);
+        Assert.Equal(3, ok.Value!.GetType().GetProperty("deleted")!.GetValue(ok.Value));
+    }
+
+    [Fact]
     public void GetChannelCommentsByName_returns_404_for_unknown_channel()
     {
         channels.GetbyName("ghost").Returns((Channel)null);

@@ -8,7 +8,7 @@ namespace st_dotnet.Data
         Comment Add(Comment newComment);
         Comment Delete(int id);
         IEnumerable<Comment> GetAll();
-        void DeleteChannelComments(int id);
+        int DeleteChannelComments(int id);
         IEnumerable<Comment> GetChannelComments(int id);
     }
 }

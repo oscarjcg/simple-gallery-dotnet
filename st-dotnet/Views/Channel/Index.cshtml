@@ -34,6 +34,7 @@
                     <td>@channel.UpdatedAt</td>
                     <td>
                         <button class="btn btn-info btn-edit" onclick="edit(@channel.Id)">Edit</button>
+                        <button class="btn btn-warning btn-clear-comments" onclick="clearComments(@channel.Id)">Clear comments</button>
                         <button class="btn btn-danger btn-delete" onclick="del(@channel.Id)">Delete</button>
                     </td>
                 </tr>
@@ -51,6 +52,34 @@
 
     function edit(id) {
         window.location.href = window.location.origin + "/channel/edit/" + id;
+    }
+
+    function clearComments(id) {
+        if (!confirm("Delete ALL comments of this channel? This cannot be undone.")) return;
+
+        $.ajax({
+            type: "DELETE",
+            url: window.location.origin + "/api/comment/ChannelComments/" + id,
+            success: function (res) {
+                $('#status').append(`
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <strong>Success!</strong> ` + res.deleted + ` comment(s) deleted
+                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>`);
+            },
+            error: function (xhr) {
+                console.log(xhr.responseText);
+                $('#status').append(`
+                                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                        <strong>Error!</strong> Could not delete comments (` + xhr.status + `)
+                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>`);
+            }
+        });
     }
 
     function del(id) {

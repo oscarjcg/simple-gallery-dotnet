@@ -1,4 +1,5 @@
 using System;
+using Microsoft.EntityFrameworkCore;
 using st_dotnet.Models;
 
 namespace st_dotnet.Data
@@ -21,17 +22,12 @@ namespace st_dotnet.Data
                 return newComment;
             }
 
-            public void DeleteChannelComments(int id)
+            public int DeleteChannelComments(int id)
             {
-                // TODO Review execution time
-                var query = from r in db.comments
-                            where r.ChannelId == id
-                            select r;
-                foreach(var comment in query)
-                {
-                    db.comments.Remove(comment);
-                }
-                db.SaveChanges();
+                // Single DELETE statement instead of loading and removing each comment.
+                return db.comments
+                    .Where(c => c.ChannelId == id)
+                    .ExecuteDelete();
             }
 
             Comment ICommentData.Delete(int id)

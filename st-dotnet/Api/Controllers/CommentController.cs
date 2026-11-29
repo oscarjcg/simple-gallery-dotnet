@@ -60,9 +60,10 @@ namespace st_dotnet.Api.Controllers
         }
 
         [HttpDelete("ChannelComments/{id}")]
-        public void DeleteChannelComments(int id)
+        public IActionResult DeleteChannelComments(int id)
         {
-            commentRepository.DeleteChannelComments(id);
+            var deleted = commentRepository.DeleteChannelComments(id);
+            return Ok(new { deleted });
         }
 
         [HttpGet("ChannelComments/{id}")]

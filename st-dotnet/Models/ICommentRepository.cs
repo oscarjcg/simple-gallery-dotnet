@@ -6,7 +6,7 @@ namespace st_dotnet.Models
         IEnumerable<Comment> All();
         Comment Add(Comment newComment);
         Comment Delete(int id);
-        void DeleteChannelComments(int id);
+        int DeleteChannelComments(int id);
         IEnumerable<Comment> GetChannelComments(int id);
     }
 }

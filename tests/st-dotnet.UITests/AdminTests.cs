@@ -128,6 +128,55 @@ public class AdminTests : UiTest
     }, signedIn: true);
 
     [Fact]
+    public Task Channel_comments_can_all_be_cleared() => Run(async page =>
+    {
+        var typeName = Pages.Unique("type");
+        var channelName = Pages.Unique("channel");
+        var type = await page.APIRequest.PostAsync("/api/channeltype", new()
+        {
+            Multipart = page.APIRequest.CreateFormData().Set("name", typeName)
+        });
+        Assert.True(type.Ok, $"creating channel type returned {type.Status}");
+        var typeId = (await (await page.APIRequest.GetAsync("/api/channeltype")).JsonAsync())!.Value
+            .EnumerateArray().Single(t => t.GetProperty("name").GetString() == typeName)
+            .GetProperty("id").GetInt32();
+
+        var channel = await page.APIRequest.PostAsync("/api/channel", new()
+        {
+            Multipart = page.APIRequest.CreateFormData()
+                .Set("name", channelName)
+                .Set("content", "rtmp://stream/" + channelName)
+                .Set("channelTypeId", typeId.ToString())
+                .Set("image", Pages.PngFile("image.png"))
+                .Set("preview", Pages.PngFile("preview.png"))
+        });
+        Assert.True(channel.Ok, $"creating channel returned {channel.Status}");
+
+        var texts = new[] { Pages.Unique("first"), Pages.Unique("second") };
+        await page.GotoAsync("/Channel");
+        var row = Pages.Row(page, "channels-table", channelName);
+        var channelId = (await row.Locator("th").InnerTextAsync()).Trim();
+        foreach (var text in texts)
+        {
+            var posted = await page.APIRequest.PostAsync("/api/comment", new()
+            {
+                Multipart = page.APIRequest.CreateFormData()
+                    .Set("channel_id", channelId).Set("author", "ui-test").Set("comment", text)
+            });
+            Assert.True(posted.Ok, $"POST /api/comment returned {posted.Status}");
+        }
+
+        page.Dialog += async (_, dialog) => await dialog.AcceptAsync();
+        await row.Locator(".btn-clear-comments").ClickAsync();
+        await Pages.ExpectSuccessAlert(page);
+        await Expect(page.Locator("#status")).ToContainTextAsync("2 comment(s) deleted");
+
+        await page.GotoAsync("/Comment");
+        foreach (var text in texts)
+            await Expect(Pages.Row(page, "comments-table", text)).ToHaveCountAsync(0);
+    }, signedIn: true);
+
+    [Fact]
     public Task Api_returns_404_for_missing_items() => Run(async page =>
     {
         foreach (var path in new[] { "/api/category/999999", "/api/channel/999999", "/api/channeltype/999999", "/api/category/byname/no-such-thing" })
