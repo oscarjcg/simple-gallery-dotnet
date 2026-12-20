@@ -1,5 +1,5 @@
 services:
-  st-dotnet:
+  sg-dotnet:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
     ports:

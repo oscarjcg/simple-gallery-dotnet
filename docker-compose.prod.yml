@@ -1,7 +1,7 @@
-name: st-dotnet-standalone
+name: sg-dotnet-standalone
 
 services:
-  st-dotnet:
+  sg-dotnet:
     restart: unless-stopped
     environment:
       - ASPNETCORE_ENVIRONMENT=Production

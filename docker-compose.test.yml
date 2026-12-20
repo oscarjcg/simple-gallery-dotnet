@@ -1,15 +1,15 @@
-name: st-dotnet-test
+name: sg-dotnet-test
 
 x-app: &app
   build:
     context: .
-    dockerfile: st-dotnet/Dockerfile
-  image: st-dotnet-test-app
+    dockerfile: sg-dotnet/Dockerfile
+  image: sg-dotnet-test-app
   environment: &app-env
     GalleryMySql__Conn: server=db;database=gallery_test;user=gallery_test;password=gallery_test
     S3__ServiceUrl: http://s3:9090
-    S3__BucketName: st-test
-    S3__PublicUrl: http://s3:9090/st-test/
+    S3__BucketName: sg-test
+    S3__PublicUrl: http://s3:9090/sg-test/
     S3__AccessKeyId: s3-test
     S3__SecretKey: s3-test-secret
     NodeService__NewMessageUrl: ""
@@ -33,7 +33,7 @@ services:
   s3:
     image: adobe/s3mock:5.2.3
     environment:
-      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: st-test
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: sg-test
 
   app:
     <<: *app

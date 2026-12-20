@@ -1,9 +1,9 @@
 services:
-  st-dotnet:
-    image: ${DOCKER_REGISTRY-}stdotnet
+  sg-dotnet:
+    image: ${DOCKER_REGISTRY-}sgdotnet
     build:
       context: .
-      dockerfile: st-dotnet/Dockerfile
+      dockerfile: sg-dotnet/Dockerfile
     environment:
       - GalleryMySql__Conn=server=db;database=${MYSQL_DATABASE};user=${MYSQL_USER};password=${MYSQL_PASSWORD}
       - S3__AccessKeyId=${S3_ACCESS_KEY_ID}

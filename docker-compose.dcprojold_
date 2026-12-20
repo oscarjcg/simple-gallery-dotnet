@@ -6,7 +6,7 @@
     <ProjectGuid>{87AFB6E2-56B9-4A6D-9E31-1F731888FD42}</ProjectGuid>
     <DockerLaunchBrowser>True</DockerLaunchBrowser>
     <DockerServiceUrl>{Scheme}://localhost:{ServicePort}</DockerServiceUrl>
-    <DockerServiceName>st-dotnet</DockerServiceName>
+    <DockerServiceName>sg-dotnet</DockerServiceName>
   </PropertyGroup>
   <ItemGroup>
     <None Include="docker-compose.yml" />

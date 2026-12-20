@@ -1,14 +1,14 @@
-[![Build](https://github.com/oscarjcg/st-dotnet/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/oscarjcg/st-dotnet/actions/workflows/build.yml)
-[![Unit tests](https://github.com/oscarjcg/st-dotnet/actions/workflows/unit-tests.yml/badge.svg?branch=master)](https://github.com/oscarjcg/st-dotnet/actions/workflows/unit-tests.yml)
-[![UI tests](https://github.com/oscarjcg/st-dotnet/actions/workflows/ui-tests.yml/badge.svg?branch=master)](https://github.com/oscarjcg/st-dotnet/actions/workflows/ui-tests.yml)
+[![Build](https://github.com/oscarjcg/simple-gallery-dotnet/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/oscarjcg/simple-gallery-dotnet/actions/workflows/build.yml)
+[![Unit tests](https://github.com/oscarjcg/simple-gallery-dotnet/actions/workflows/unit-tests.yml/badge.svg?branch=master)](https://github.com/oscarjcg/simple-gallery-dotnet/actions/workflows/unit-tests.yml)
+[![UI tests](https://github.com/oscarjcg/simple-gallery-dotnet/actions/workflows/ui-tests.yml/badge.svg?branch=master)](https://github.com/oscarjcg/simple-gallery-dotnet/actions/workflows/ui-tests.yml)
 
 ## EF Core
 
 ```
-dotnet ef dbcontext info --project st-dotnet
-dotnet ef migrations add create_categories --project st-dotnet
-dotnet ef database update --project st-dotnet
-dotnet ef migrations remove --project st-dotnet
+dotnet ef dbcontext info --project sg-dotnet
+dotnet ef migrations add create_categories --project sg-dotnet
+dotnet ef database update --project sg-dotnet
+dotnet ef migrations remove --project sg-dotnet
 ```
 
 ## Visual Studio
@@ -57,10 +57,10 @@ Everything runs in Docker. No local .NET SDK is needed.
 
 | Project | What it covers |
 | --- | --- |
-| `tests/st-dotnet.UnitTests` | Repositories (mocked data layer), EF data classes on in-memory SQLite, API controllers (mocked S3 and repositories), the Node notifier |
-| `tests/st-dotnet.UITests` | Playwright (headless Chromium) end to end against the real app, MySQL and an S3 mock: login/register, the dev-only register rule, and the admin CRUD pages |
+| `tests/sg-dotnet.UnitTests` | Repositories (mocked data layer), EF data classes on in-memory SQLite, API controllers (mocked S3 and repositories), the Node notifier |
+| `tests/sg-dotnet.UITests` | Playwright (headless Chromium) end to end against the real app, MySQL and an S3 mock: login/register, the dev-only register rule, and the admin CRUD pages |
 
-`docker-compose.test.yml` is a standalone stack named `st-dotnet-test`:
+`docker-compose.test.yml` is a standalone stack named `sg-dotnet-test`:
 - It does not read `.env` and publishes no host ports.
 - MySQL lives in `tmpfs`, and the app creates the schema on start through `Testing:EnsureDatabaseCreated`.
 - Uploads go to [Adobe S3Mock](https://github.com/adobe/S3Mock) instead of AWS.
