@@ -40,10 +40,10 @@ else
         options.AddPolicy(name: CORS_POLICY, builder =>
         {
             builder.WithOrigins(
-                "http://simple-twitch.codename-project.com",
-                "https://simple-twitch.codename-project.com",
-                "http://st-react.codename-project.com",
-                "https://st-react.codename-project.com")
+                "http://sg-angular.codename-project.com",
+                "https://sg-angular.codename-project.com",
+                "http://sg-react.codename-project.com",
+                "https://sg-react.codename-project.com")
                 .AllowAnyHeader().AllowAnyMethod();
         });
     });
